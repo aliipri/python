@@ -1,0 +1,87 @@
+from membership import Membership
+
+
+def main():
+    olga = Membership("Ольга", 10)
+
+    print(olga)
+
+    olga.buy(5)
+
+    olga.visit("01.12")
+    olga.visit("03.12")
+
+    print(olga)
+    print("Посещения:", olga.get_log())
+
+    ivan = Membership("Иван")
+
+    print(ivan)
+
+    try:
+        ivan.visit("04.12")
+    except ValueError as error:
+        print("Ошибка:", error)
+
+    try:
+        ivan.buy(0)
+    except ValueError as error:
+        print("Ошибка:", error)
+
+    try:
+        olga.visits = -3
+    except ValueError as error:
+        print("Защита:", error)
+
+    try:
+        olga.visits = "много"
+    except ValueError as error:
+        print("Защита:", error)
+
+    try:
+        olga.visits = 2.5
+    except ValueError as error:
+        print("Защита:", error)
+
+    print(olga)
+
+    try:
+        petr = Membership("Пётр", -5)
+    except ValueError as error:
+        print("Абонемент не оформлен:", error)
+
+    log = olga.get_log()
+    log.append("31.12")
+
+    print("Посещения:", olga.get_log())
+
+    print(olga.check_code("0000"))
+
+    try:
+        print(olga.__code)
+    except AttributeError as error:
+        print("Ошибка:", error)
+
+    print(olga.__dict__)
+
+    olga.change_code("0000", "2024")
+
+    print(olga.check_code("2024"))
+
+    try:
+        olga.change_code("0000", "1234")
+    except ValueError as error:
+        print("Ошибка:", error)
+
+    try:
+        olga.change_code("2024", "abcd")
+    except ValueError as error:
+        print("Ошибка:", error)
+
+    olga.visits += 2
+
+    print("Подарок от клуба!", olga)
+
+
+if __name__ == "__main__":
+    main()
